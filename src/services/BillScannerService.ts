@@ -555,7 +555,7 @@ export class BillScannerService {
       confidence: 'high',
       receiptImageUrl: imagePreviewUrl,
       upiKeyRef: APP_CONFIG.formatUpiTxnRef('RECEIPT'),
-      apiKeyStatus: `Active (UPI Key: ${APP_CONFIG.maskedKey})`
+      apiKeyStatus: 'Local demo'
     };
   }
 

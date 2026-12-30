@@ -25,7 +25,6 @@ import {
   Store
 } from 'lucide-react';
 import { ProvenanceBadge } from './ProvenanceBadge';
-import { APP_CONFIG } from '../config/apiConfig';
 
 interface ReceiptScanModalProps {
   isOpen: boolean;
@@ -170,7 +169,7 @@ export const ReceiptScanModal: React.FC<ReceiptScanModalProps> = ({
               <div className="flex items-center gap-1.5 mt-1">
                 <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-indigo-500/10 border border-indigo-500/30 text-[10px] font-mono text-indigo-300">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  <span>API/UPI Key Active: {APP_CONFIG.maskedKey}</span>
+                  <span>Demo scanner · Review sample items</span>
                 </span>
               </div>
             </div>
@@ -222,7 +221,7 @@ export const ReceiptScanModal: React.FC<ReceiptScanModalProps> = ({
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>Or Test Immediately with Real Supermarket Bills:</span>
+                    <span>Try a sample bill</span>
                   </span>
                   <span className="text-[11px] text-slate-500">1-click demo</span>
                 </div>

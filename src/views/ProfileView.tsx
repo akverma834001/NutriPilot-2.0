@@ -31,13 +31,7 @@ import {
   Heart,
   CheckCircle2,
   RefreshCw,
-  Zap,
-  Key,
-  Copy,
-  Eye,
-  EyeOff
 } from 'lucide-react';
-import { APP_CONFIG } from '../config/apiConfig';
 
 const COMMON_ALLERGIES = [
   'peanuts',
@@ -76,9 +70,6 @@ export const ProfileView: React.FC = () => {
   const [saveSuccessMessage, setSaveSuccessMessage] = useState<string | null>(null);
   const [resetDone, setResetDone] = useState(false);
   const [exportMessage, setExportMessage] = useState(false);
-  const [showKey, setShowKey] = useState(false);
-  const [copiedKey, setCopiedKey] = useState(false);
-
   // Synchronize with external changes if needed
   useEffect(() => {
     setFormData({ ...state.profile });
@@ -887,100 +878,13 @@ export const ProfileView: React.FC = () => {
         </div>
       </form>
 
-      {/* API & UPI INTELLIGENCE INTEGRATION CARD */}
-      <div className="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-850 to-slate-900 border border-indigo-500/30 shadow-xl space-y-4">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-3 border-b border-slate-800">
-          <div className="flex items-center gap-2.5">
-            <div className="w-10 h-10 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
-              <Key className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="text-base font-bold text-white font-heading">
-                  Active API & UPI Intelligence Key
-                </h3>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                  Active & Connected
-                </span>
-              </div>
-              <p className="text-xs text-slate-400">
-                Powers automated grocery receipt scanning, pantry sync, UPI budget ledger, and recipe intelligence.
-              </p>
-            </div>
-          </div>
-          <span className="text-xs font-mono text-indigo-400/90 bg-indigo-950/40 px-2.5 py-1 rounded-lg border border-indigo-900/40">
-            UPI Ref: {APP_CONFIG.formatUpiTxnRef('SYS')}
-          </span>
-        </div>
-
-        <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <span className="text-[10px] uppercase font-bold text-slate-400 tracking-wider">
-              Configured Access Key
-            </span>
-            <div className="font-mono text-xs text-white break-all">
-              {showKey ? APP_CONFIG.apiKey : APP_CONFIG.maskedKey}
-            </div>
-          </div>
-
-          <div className="flex items-center gap-2 shrink-0">
-            <button
-              type="button"
-              onClick={() => setShowKey(!showKey)}
-              className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-750 text-slate-300 text-xs flex items-center gap-1.5 border border-slate-700"
-            >
-              {showKey ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-              <span>{showKey ? 'Hide' : 'Reveal'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                navigator.clipboard.writeText(APP_CONFIG.apiKey);
-                setCopiedKey(true);
-                setTimeout(() => setCopiedKey(false), 2000);
-              }}
-              className="px-3 py-1.5 rounded-lg bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-bold flex items-center gap-1.5"
-            >
-              {copiedKey ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copiedKey ? 'Copied!' : 'Copy Key'}</span>
-            </button>
-          </div>
-        </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 text-xs">
-          <div className="p-3 rounded-xl bg-slate-850/60 border border-slate-800">
-            <div className="flex items-center gap-1.5 text-emerald-400 font-semibold mb-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Grocery Bill Scanner</span>
-            </div>
-            <p className="text-[11px] text-slate-400">
-              Receipt OCR & eatables filtering authorized with active key.
-            </p>
-          </div>
-
-          <div className="p-3 rounded-xl bg-slate-850/60 border border-slate-800">
-            <div className="flex items-center gap-1.5 text-sky-400 font-semibold mb-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>UPI Budget & Expense Sync</span>
-            </div>
-            <p className="text-[11px] text-slate-400">
-              Automated ₹ INR food transaction ledger & balance calculation.
-            </p>
-          </div>
-
-          <div className="p-3 rounded-xl bg-slate-850/60 border border-slate-800">
-            <div className="flex items-center gap-1.5 text-amber-400 font-semibold mb-1">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Recipe Intelligence</span>
-            </div>
-            <p className="text-[11px] text-slate-400">
-              Direct landing on best YouTube chef tutorials (Ranveer Brar, Kabita's).
-            </p>
-          </div>
-        </div>
-      </div>
+      <section className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-2">
+        <h3 className="text-base font-bold text-white">Receipts and spending</h3>
+        <p className="text-sm text-slate-300">
+          The scanner uses sample data. Review the items and amounts before saving.
+          Budget entries stay in this browser. This demo does not connect to your bank or UPI account.
+        </p>
+      </section>
 
       {/* HEALTH SAFETY MANDATE */}
       <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 shadow-md space-y-3">
