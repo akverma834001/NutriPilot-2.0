@@ -153,11 +153,11 @@ export const calculateDeterministicGoals = (
 };
 
 const INITIAL_PROFILE: PersonalProfile = {
-  name: 'Abhishek',
-  age: 21,
+  name: 'Demo User',
+  age: 30,
   sex: 'male',
-  heightCm: 183,
-  weightKg: 68.5,
+  heightCm: 175,
+  weightKg: 70,
   dietPreference: 'vegetarian_eggs',
   allergies: ['peanuts'],
   dislikedFoods: ['bitter gourd', 'tinda'],
@@ -171,7 +171,7 @@ const INITIAL_PROFILE: PersonalProfile = {
 export const PersonalStateContext = createContext<PersonalStateContextType | null>(null);
 
 export const PersonalStateProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  // 1. Initial Profile for Abhishek
+  // 1. Fictional, editable demo profile
   const [profile, setProfile] = useState<PersonalProfile>(INITIAL_PROFILE);
 
   // 2. Initial Goals (Scientifically calculated via Mifflin-St Jeor & goal deltas)
